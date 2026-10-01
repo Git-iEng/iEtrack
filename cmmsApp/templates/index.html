@@ -260,6 +260,91 @@
     .ietrack-mvv{padding:clamp(58px,7vw,98px) 0;background:linear-gradient(130deg,#f4faf8,#fff 62%)}.ietrack-mvv-head{max-width:740px;margin-bottom:25px}.ietrack-mvv .boiler-mvv-tabs{margin-bottom:24px}.ietrack-mvv .boiler-mvv-content-wrap{overflow:hidden;border:1px solid #dceae8;border-radius:22px;background:white;box-shadow:0 19px 44px #123f4a12}.ietrack-mvv .boiler-mvv-content{min-height:410px;align-items:center;gap:clamp(20px,4vw,60px)}.ietrack-mvv .boiler-mvv-text{padding:clamp(24px,3.5vw,50px);max-width:670px}.ietrack-mvv .boiler-mvv-text h2{margin:10px 0 15px;color:#143e4d}.ietrack-mvv .boiler-mvv-text p{line-height:1.7;color:#5e7481}.ietrack-mvv-kicker{color:#0d8884;font-size:11px;font-weight:850;letter-spacing:.14em}.ietrack-mvv-points{list-style:none;display:grid;gap:11px;margin:22px 0 0;padding:0}.ietrack-mvv-points li{position:relative;padding-left:25px;color:#285464;font-size:14px;line-height:1.4}.ietrack-mvv-points li::before{content:"✓";position:absolute;left:0;top:0;color:#0d9a86;font-weight:800}.ietrack-mvv .boiler-mvv-image{align-self:stretch;min-height:350px;overflow:hidden;border-radius:0 21px 21px 0}.ietrack-mvv .boiler-mvv-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:white}.ietrack-mvv .boiler-mvv-content.is-active .boiler-mvv-image img{animation:ietrack-mvv-appear .7s ease both}@keyframes ietrack-mvv-appear{from{opacity:.55;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
     @media(max-width:800px){.ietrack-mvv .boiler-mvv-content{min-height:0}.ietrack-mvv .boiler-mvv-image{min-height:270px;border-radius:0 0 21px 21px}.ietrack-mvv .boiler-mvv-text{padding:28px}}
     @media(prefers-reduced-motion:reduce){.ietrack-mvv .boiler-mvv-content.is-active .boiler-mvv-image img{animation:none}}
+
+    .boiler-types-kicker,
+    .boiler-eyebrow,
+    .eyebrow-neplan-what-we-bring {
+      text-transform: none !important;
+}
+
+    /* Full overview artwork, aligned to the text without cropping. */
+    #overview .boiler-overview-media {
+      min-width: 0 !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+    }
+    #overview .ietrack-workday-image {
+      margin: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+    #overview .ietrack-workday-image img {
+      display: block !important;
+      min-height: 0 !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      border-radius: 24px;
+      transform: none !important;
+      transition: none !important;
+    }
+    @media (min-width: 901px) {
+      #overview .boiler-overview-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: clamp(28px, 4vw, 64px) !important;
+        align-items: start !important;
+      }
+      #overview .boiler-overview-media {
+        position: relative !important;
+        align-self: start !important;
+      }
+      #overview .ietrack-workday-image {
+        position: absolute !important;
+        inset: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #overview .ietrack-workday-image img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+      }
+    }
+    @media (max-width: 900px) {
+      #overview .boiler-overview-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+      }
+      #overview .boiler-overview-media { height: auto !important; }
+      #overview .ietrack-workday-image { position: relative !important; height: auto !important; }
+      #overview .ietrack-workday-image img {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: none !important;
+      }
+    }
+
+    @media (min-width: 901px) {
+      #overview .boiler-overview-main {
+        max-width: 560px;
+        justify-self: end;
+        width: 100%;
+      }
+      #overview .boiler-overview-main .boiler-section-title {
+        font-size: clamp(30px, 2.8vw, 42px);
+      }
+      #overview .boiler-overview-main .boiler-section-text {
+        font-size: 17px;
+        line-height: 1.8;
+      }
+      #overview .boiler-overview-media { justify-self: start; width: 100%; }
+    }
   </style>
 
   <link rel="icon" href="{% static 'images/logo1.png' %}">
@@ -386,22 +471,17 @@
 
       <a class="overview-link" href="#process">See how it works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 
-    </div><aside class="boiler-overview-media boiler-reveal"><figure class="ietrack-workday-visual" aria-label="Illustrated iEtrack workday dashboard showing attendance, activity and Learning Report context">
-      <div class="ietrack-visual-glow" aria-hidden="true"></div>
-      <div class="ietrack-visual-grid" aria-hidden="true"></div>
-      <div class="ietrack-ui-main">
-        <div class="ietrack-ui-top"><span class="ietrack-ui-mark"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span><strong>Your workday, connected</strong><span class="ietrack-ui-live"><span></span> LIVE VIEW</span></div>
-        <div class="ietrack-ui-content">
-          <p class="ietrack-ui-eyebrow">WORKDAY SNAPSHOT <span>Illustrative view</span></p>
-          <div class="ietrack-ui-numbers"><div><small>Punch in</small><strong>09:00</strong></div><div><small>Break</small><strong>01:00</strong></div><div><small>Tracked day</small><strong>08:30</strong></div></div>
-          <div class="ietrack-ui-title"><strong>Activity timeline</strong><span>09:00 — 17:30</span></div>
-          <div class="ietrack-ui-timeline" aria-label="Illustrative activity timeline"><span></span><span></span><span></span><span></span><i></i></div>
-          <div class="ietrack-ui-legend"><span><b class="ietrack-legend-work"></b> Recorded work</span><span><b class="ietrack-legend-break"></b> Break</span><span><b class="ietrack-legend-context"></b> Task context</span></div>
-        </div>
-      </div>
-      <div class="ietrack-ui-float"><span class="ietrack-ui-float-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><div><small>LEARNING REPORT</small><strong>Tasks add the missing context</strong><span>Meetings · Project work · Follow-ups</span></div><span class="ietrack-ui-tick"><i class="fa-solid fa-check" aria-hidden="true"></i></span></div>
-      <figcaption>A conceptual view showing how attendance, activity and employee-provided tasks connect in iEtrack.</figcaption>
-    </figure></aside>
+    </div><aside class="boiler-overview-media boiler-reveal">
+        <figure class="ietrack-workday-image">
+          <img
+            src="{% static 'images/ietrack-ai-workday.png' %}"
+            alt="Team collaborating with iEtrack attendance, activity, leave, tasks and reporting visuals"
+            loading="lazy"
+            width="1122"
+            height="1402"
+          >
+        </figure>
+      </aside>
 
   </div></div></section>
 
@@ -739,6 +819,28 @@
     }
     steps.forEach(step => step.addEventListener('click', () => selectStep(step.dataset.processStep)));
     selectStep('0');
+  })();
+</script>
+
+<script>
+  // Keep the illustration aligned with the text after fonts and viewport changes.
+  (function () {
+    const text = document.querySelector('#overview .boiler-overview-main');
+    const media = document.querySelector('#overview .boiler-overview-media');
+    if (!text || !media) return;
+    const desktop = window.matchMedia('(min-width: 901px)');
+    function alignOverviewImage() {
+      if (desktop.matches) {
+        media.style.setProperty('height', Math.ceil(text.getBoundingClientRect().height) + 'px', 'important');
+      } else {
+        media.style.removeProperty('height');
+      }
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(alignOverviewImage).observe(text);
+    window.addEventListener('resize', alignOverviewImage);
+    window.addEventListener('load', alignOverviewImage);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignOverviewImage);
+    alignOverviewImage();
   })();
 </script>
 </body>
